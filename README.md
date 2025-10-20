@@ -7,27 +7,66 @@ Este projeto é um plugin para Minecraft 1.7.10 utilizando Bukkit 1.7.R4. O plug
 A estrutura do projeto é a seguinte:
 
 ```
-# OtherBalances - Sistema de Múltiplas Moedas
+# OtherBalances - Sistema de Múltiplas Moedas v1.0.0
 
-Plugin para Minecraft 1.7.10 que permite criar e gerenciar múltiplas moedas personalizáveis no seu servidor.
+[![Minecraft](https://img.shields.io/badge/Minecraft-1.7.10-green.svg)](https://www.minecraft.net/)
+[![Java](https://img.shields.io/badge/Java-7-orange.svg)](https://www.java.com/)
+[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-## 📋 Características
+Plugin completo para Minecraft 1.7.10 que permite criar e gerenciar múltiplas moedas personalizáveis no seu servidor com sistema avançado de logs e comandos administrativos.
 
-- ✨ **Múltiplas moedas** configuráveis via arquivo config.yml
-- 💰 **Moeda padrão**: Coins (pode ser renomeada)
-- 💎 **Moedas adicionais**: Cash, Tokens, ou qualquer outra que você criar
-- 🎨 **Símbolos personalizados** para cada moeda
-- 📊 **Casas decimais configuráveis** por moeda
-- 💸 **Sistema de transferências** entre jogadores
-- 🔒 **Sistema de permissões** completo
-- 💾 **Salvamento automático** configurável
-- 🔧 **Fácil configuração** através do config.yml
+**Desenvolvido por:** DevYuki
+
+---
+
+## ✨ Características Principais
+
+### 💰 Sistema de Moedas
+- ✅ **Múltiplas moedas** configuráveis via arquivo config.yml
+- ✅ **Moeda padrão**: Coins (totalmente personalizável)
+- ✅ **Moedas adicionais**: Cash, Tokens, Gems, ou qualquer outra
+- ✅ **Símbolos personalizados** para cada moeda (Unicode suportado)
+- ✅ **Casas decimais configuráveis** por moeda
+- ✅ **Saldo inicial configurável** para novos jogadores
+- ✅ **Ativar/desativar moedas** individualmente
+
+### 🎮 Comandos para Jogadores
+- `/otbal <moeda>` - Ver saldo próprio ou de outro jogador
+- `/otbal list` - Listar todas as moedas disponíveis
+- `/otpay <moeda> <jogador> <quantia>` - Transferir moeda
+- `/ottop <moeda> [quantidade]` - Ranking de jogadores
+- `/othercoins` - Menu de ajuda completo e colorido
+
+### 🔧 Comandos Administrativos
+- `/otadd <moeda> <jogador> <quantia>` - Adicionar moeda
+- `/otremove <moeda> <jogador> <quantia>` - Remover moeda
+- `/otset <moeda> <jogador> <quantia>` - Definir saldo
+- `/otgive <moeda> <quantia>` - Distribuir para todos online
+- `/otcurrency create/edit/delete/info/list` - Editor de moedas
+- `/otdebug` - Informações detalhadas do sistema
+- `/othercoins reload` - Recarregar configurações
+- `/othercoins save` - Salvar dados manualmente
+
+### � Sistema Avançado
+- 🔐 **Permissões completas** para cada comando
+- � **Sistema de logs** abrangente (transações, validações, erros)
+- 💾 **Auto-save** configurável (padrão: 5 minutos)
+- 🎨 **Interface colorida** com Unicode e formatação
+- 🏆 **Sistema de ranking** por moeda
+- 🔍 **Debug mode** para administradores
+- ⚡ **Otimizado** para Minecraft 1.7.10
+
+---
 
 ## 📦 Instalação
 
-1. Baixe o arquivo `.jar` do plugin
-2. Coloque na pasta `plugins` do seu servidor
-3. Reinicie o servidor
+1. **Download**: Baixe o arquivo `OtherBalances-1.0.0.jar`
+2. **Instalação**: Coloque na pasta `plugins/` do seu servidor
+3. **Inicialização**: Reinicie o servidor ou use `/reload`
+4. **Configuração**: Edite `plugins/OtherBalances/config.yml`
+5. **Reload**: Use `/othercoins reload` para aplicar mudanças
+
+---
 4. Configure as moedas em `plugins/OtherBalances/config.yml`
 5. Use `/otherbalances reload` para recarregar as configurações
 
