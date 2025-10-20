@@ -1,0 +1,188 @@
+# ========================================
+# OtherBalances - Exemplos de Configuração
+# ========================================
+# Este arquivo contém exemplos de diferentes configurações
+# que você pode usar no seu servidor.
+
+# ========================================
+# EXEMPLO 1: Servidor RPG Medieval
+# ========================================
+# Três tipos de moedas: Ouro, Prata e Bronze
+# Bronze = moeda mais comum
+# Prata = moeda intermediária  
+# Ouro = moeda rara
+
+currencies:
+  bronze:
+    enabled: true
+    display-name: "Bronze"
+    symbol: "🟫"
+    starting-balance: 100
+    decimal-places: 0
+    database:
+      type: "yaml"
+  
+  silver:
+    enabled: true
+    display-name: "Prata"
+    symbol: "⚪"
+    starting-balance: 10
+    decimal-places: 0
+    database:
+      type: "yaml"
+  
+  gold:
+    enabled: true
+    display-name: "Ouro"
+    symbol: "🟡"
+    starting-balance: 0
+    decimal-places: 0
+    database:
+      type: "yaml"
+
+# ========================================
+# EXEMPLO 2: Servidor Moderno
+# ========================================
+# Dinheiro e Pontos VIP
+
+currencies:
+  money:
+    enabled: true
+    display-name: "Dinheiro"
+    symbol: "💵"
+    starting-balance: 5000.00
+    decimal-places: 2
+    database:
+      type: "yaml"
+  
+  vip:
+    enabled: true
+    display-name: "Pontos VIP"
+    symbol: "⭐"
+    starting-balance: 0
+    decimal-places: 0
+    database:
+      type: "yaml"
+
+# ========================================
+# EXEMPLO 3: Servidor de Factions
+# ========================================
+# Coins para economia e Tokens para itens especiais
+
+currencies:
+  coins:
+    enabled: true
+    display-name: "Coins"
+    symbol: "💰"
+    starting-balance: 1000
+    decimal-places: 0
+    database:
+      type: "yaml"
+  
+  tokens:
+    enabled: true
+    display-name: "Tokens"
+    symbol: "🎫"
+    starting-balance: 5
+    decimal-places: 0
+    database:
+      type: "yaml"
+
+# ========================================
+# EXEMPLO 4: Servidor com Sistema Complexo
+# ========================================
+# Múltiplas moedas para diferentes propósitos
+
+currencies:
+  # Moeda comum obtida jogando
+  coins:
+    enabled: true
+    display-name: "Coins"
+    symbol: "💰"
+    starting-balance: 500
+    decimal-places: 2
+    database:
+      type: "yaml"
+  
+  # Moeda premium (comprada com dinheiro real)
+  cash:
+    enabled: true
+    display-name: "Cash"
+    symbol: "💎"
+    starting-balance: 0
+    decimal-places: 2
+    database:
+      type: "yaml"
+  
+  # Pontos de eventos
+  eventpoints:
+    enabled: true
+    display-name: "Pontos de Evento"
+    symbol: "🏆"
+    starting-balance: 0
+    decimal-places: 0
+    database:
+      type: "yaml"
+  
+  # Pontos de rank/experiência
+  xp:
+    enabled: true
+    display-name: "Experiência"
+    symbol: "⭐"
+    starting-balance: 0
+    decimal-places: 0
+    database:
+      type: "yaml"
+  
+  # Moeda especial para trades
+  tradecoins:
+    enabled: true
+    display-name: "Trade Coins"
+    symbol: "🔄"
+    starting-balance: 100
+    decimal-places: 0
+    database:
+      type: "yaml"
+
+# ========================================
+# CONFIGURAÇÕES DE TRANSFERÊNCIA
+# ========================================
+
+# Com taxa habilitada (5% de taxa)
+settings:
+  save-interval: 300
+  enable-tax: true
+  tax-percentage: 5
+
+# Sem taxa
+settings:
+  save-interval: 300
+  enable-tax: false
+  tax-percentage: 0
+
+# ========================================
+# PERSONALIZAÇÃO DE MENSAGENS
+# ========================================
+
+messages:
+  prefix: "&8[&6💰&8]&r"  # Emoji no prefixo
+  
+  balance-self: "&aVocê possui &e{amount} {currency}&a!"
+  balance-other: "&a{player} possui &e{amount} {currency}&a!"
+  
+  pay-sent: "&a✓ Enviado &e{amount} {currency}&a para &e{player}&a!"
+  pay-received: "&a✓ Recebido &e{amount} {currency}&a de &e{player}&a!"
+  
+  insufficient-funds: "&c✗ Saldo insuficiente de {currency}!"
+  
+# ========================================
+# DICAS DE USO
+# ========================================
+
+# 1. Sempre use "/otherbalances reload" após editar o config.yml
+# 2. Você pode desabilitar moedas temporariamente com "enabled: false"
+# 3. Use decimal-places: 0 para moedas que não precisam de centavos
+# 4. O ID da moeda (ex: "coins") é usado nos comandos
+# 5. O display-name é o que aparece para os jogadores
+# 6. Símbolos podem ser emojis ou caracteres especiais
+# 7. starting-balance define quanto os novos jogadores começam

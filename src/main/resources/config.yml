@@ -1,0 +1,70 @@
+# Configuração do sistema de múltiplas moedas
+# Você pode adicionar quantas moedas quiser seguindo o padrão
+
+currencies:
+  # Moeda padrão (Coins)
+  coins:
+    enabled: true
+    display-name: "Coins"
+    symbol: "⛃"
+    starting-balance: 100
+    decimal-places: 2
+    database:
+      type: "yaml" # yaml, mysql, sqlite
+  
+  # Moeda premium (Cash)
+  cash:
+    enabled: true
+    display-name: "Cash"
+    symbol: "💎"
+    starting-balance: 0
+    decimal-places: 2
+    database:
+      type: "yaml"
+  
+  # Exemplo de moeda adicional
+  tokens:
+    enabled: false
+    display-name: "Tokens"
+    symbol: "🎫"
+    starting-balance: 0
+    decimal-places: 0
+    database:
+      type: "yaml"
+
+# Configurações gerais
+settings:
+  save-interval: 300 # Intervalo de salvamento automático em segundos (5 minutos)
+  enable-tax: false # Habilitar taxa em transferências
+  tax-percentage: 5 # Porcentagem de taxa (se habilitado)
+
+# Mensagens do plugin
+messages:
+  prefix: "&8[&6OtherBalances&8]&r"
+  
+  # Mensagens de saldo
+  balance-self: "&aVocê tem &e{amount} {currency}&a."
+  balance-other: "&a{player} tem &e{amount} {currency}&a."
+  
+  # Mensagens de transferência
+  pay-sent: "&aVocê enviou &e{amount} {currency}&a para &e{player}&a."
+  pay-received: "&aVocê recebeu &e{amount} {currency}&a de &e{player}&a."
+  pay-tax: "&7(Taxa: &c-{tax} {currency}&7)"
+  
+  # Mensagens de admin
+  admin-add: "&aVocê adicionou &e{amount} {currency}&a para &e{player}&a."
+  admin-remove: "&aVocê removeu &e{amount} {currency}&a de &e{player}&a."
+  admin-set: "&aVocê definiu o saldo de &e{player}&a para &e{amount} {currency}&a."
+  
+  # Mensagens de erro
+  insufficient-funds: "&cVocê não tem {currency} suficiente!"
+  player-not-found: "&cJogador não encontrado!"
+  invalid-amount: "&cQuantia inválida!"
+  currency-not-found: "&cMoeda '{currency}' não encontrada!"
+  currency-disabled: "&cA moeda '{currency}' está desabilitada!"
+  cannot-pay-self: "&cVocê não pode transferir para você mesmo!"
+  no-permission: "&cVocê não tem permissão para isso!"
+  
+  # Mensagens de help
+  help-header: "&8&m----------&r &6OtherBalances Help &8&m----------"
+  help-footer: "&8&m----------------------------------------"

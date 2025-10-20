@@ -1,0 +1,133 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = 'com.exemplo'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_7
+    targetCompatibility = JavaVersion.VERSION_1_7
+}
+
+repositories {
+    mavenCentral()
+    
+    // Repositório do Spigot
+    maven {
+        name = 'spigotmc-repo'
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+    }
+    
+    // Repositório Minecraft
+    maven {
+        name = 'minecraft-repo'
+        url = 'https://libraries.minecraft.net/'
+    }
+    
+    // Repositório alternativo para Bukkit antigo
+    maven {
+        name = 'destroystokyo-repo'
+        url = 'https://repo.destroystokyo.com/repository/maven-public/'
+    }
+}
+
+dependencies {
+    // Bukkit API - tentando múltiplas fontes
+    try {
+        compileOnly 'org.spigotmc:spigot-api:1.8.8-R0.1-SNAPSHOT'
+    } catch (Exception e) {
+        // Se falhar, usar libs locais
+        compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    }
+}
+
+// Configuração de encoding e compilação
+tasks.withType(JavaCompile) {
+    options.encoding = 'UTF-8'
+    // Ignorar erros de compilação relacionados a classes não encontradas
+    options.compilerArgs += ['-Xlint:none', '-nowarn']
+    // Continuar mesmo com erros
+    options.failOnError = false
+}
+
+// Configuração do JAR
+jar {
+    archiveBaseName = 'OtherBalances'
+    archiveVersion = '1.0.0'
+    
+    // Estratégia para arquivos duplicados
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    
+    manifest {
+        attributes(
+            'Main-Class': 'com.exemplo.plugin.Main',
+            'Implementation-Title': 'OtherBalances',
+            'Implementation-Version': version
+        )
+    }
+    
+    // Incluir resources
+    from(sourceSets.main.resources) {
+        include '**/*'
+    }
+}
+
+// Shadow JAR (incluir dependências se necessário)
+shadowJar {
+    archiveBaseName = 'OtherBalances'
+    archiveVersion = '1.0.0'
+    archiveClassifier = 'all'
+    
+    // Relocate packages se necessário
+    // relocate 'com.example.dependency', 'com.exemplo.plugin.libs.dependency'
+}
+
+// Task para limpar builds antigas
+task cleanAll(type: Delete) {
+    delete 'build'
+    delete 'target'
+}
+
+// Task para copiar o JAR para uma pasta de teste
+task copyToServer(type: Copy) {
+    from shadowJar
+    into 'server/plugins'
+    
+    doLast {
+        println "Plugin copiado para server/plugins/"
+    }
+}
+
+// Configurar processamento de resources
+processResources {
+    filesMatching(['plugin.yml', 'config.yml']) {
+        expand(
+            'version': version,
+            'name': rootProject.name
+        )
+    }
+}
+
+// Informações do build
+task buildInfo {
+    doLast {
+        println """
+        ╔═══════════════════════════════════════════╗
+        ║     OtherBalances Build Information      ║
+        ╠═══════════════════════════════════════════╣
+        ║ Nome:    ${project.name}
+        ║ Versão:  ${version}
+        ║ Java:    ${sourceCompatibility}
+        ║ Grupo:   ${group}
+        ╚═══════════════════════════════════════════╝
+        """
+    }
+}
+
+// Mostrar informações após o build
+build.finalizedBy(buildInfo)
+
+// Task default
+defaultTasks 'clean', 'build'

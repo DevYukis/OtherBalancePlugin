@@ -1,0 +1,143 @@
+name: OtherBalances
+version: 1.0.0
+main: com.exemplo.plugin.Main
+api-version: 1.7
+author: DevYuki
+description: Sistema de múltiplas moedas personalizáveis para Minecraft 1.7.10
+softdepend: [Vault]
+
+commands:
+  # Comando principal de saldo
+  otbal:
+    description: Ver saldo de moedas
+    usage: |
+      /<command> <moeda> - Ver seu saldo
+      /<command> <moeda> <player> - Ver saldo de outro jogador
+      /<command> list - Listar todas as moedas
+    aliases: [otbalance, otsaldo, otmoney]
+  
+  # Comando de pagamento
+  otpay:
+    description: Transfere moeda para outro jogador
+    usage: /<command> <moeda> <player> <quantia>
+    aliases: [otpagar, otsend, otenviar]
+  
+  # Comando de adicionar moeda (Admin)
+  otadd:
+    description: Adiciona moeda para um jogador
+    usage: /<command> <moeda> <player> <quantia>
+    permission: otherbalances.admin
+    aliases: [otaddcurrency, otgive, otdar]
+  
+  # Comando de remover moeda (Admin)
+  otremove:
+    description: Remove moeda de um jogador
+    usage: /<command> <moeda> <player> <quantia>
+    permission: otherbalances.admin
+    aliases: [otremovecurrency, ottake, ottirar]
+  
+  # Comando de definir saldo (Admin)
+  otset:
+    description: Define o saldo de moeda de um jogador
+    usage: /<command> <moeda> <player> <quantia>
+    permission: otherbalances.admin
+    aliases: [otsetcurrency, otdefine]
+  
+  # Comando principal do plugin com help elaborado
+  othercoins:
+    description: Menu de ajuda e comandos principais do OtherBalances
+    usage: |
+      /<command> - Menu de ajuda principal
+      /<command> help - Menu de ajuda detalhado
+      /<command> reload - Recarrega as configurações
+      /<command> save - Salva todos os dados
+      /<command> info - Informações do plugin
+      /<command> debug - Modo debug (admin)
+    aliases: [ot, otc, otherbalances, ocoins]
+  
+  # Novos comandos
+  otcurrency:
+    description: Editor de moedas - criar, editar e deletar moedas
+    usage: |
+      /<command> create <id> <nome> <símbolo> [inicial] - Cria uma moeda
+      /<command> edit <id> <campo> <valor> - Edita uma moeda
+      /<command> delete <id> - Remove uma moeda
+      /<command> info <id> - Informações da moeda
+      /<command> list - Lista todas as moedas
+    permission: otherbalances.admin.currency
+    aliases: [otcur, otmoeda]
+  
+  ottop:
+    description: Ranking de jogadores por moeda
+    usage: /<command> <moeda> [quantidade]
+    permission: otherbalances.top
+    aliases: [otranking, otleaderboard]
+  
+  otgive:
+    description: Distribui moeda para todos os jogadores online
+    usage: /<command> <moeda> <quantia>
+    permission: otherbalances.admin.giveall
+    aliases: [otgiveall, otdistribute]
+  
+  otdebug:
+    description: Informações detalhadas de debug do plugin
+    usage: /<command>
+    permission: otherbalances.admin.debug
+    aliases: [otinfo, otstats]
+
+permissions:
+  otherbalances.*:
+    description: Todas as permissões do OtherBalances
+    default: op
+  
+  otherbalances.admin:
+    description: Permissão de administrador completa
+    default: op
+  
+  otherbalances.use:
+    description: Permissão para usar comandos básicos
+    default: true
+  
+  otherbalances.bal:
+    description: Permissão para ver saldos
+    default: true
+  
+  otherbalances.pay:
+    description: Permissão para transferir moedas
+    default: true
+  
+  otherbalances.admin.add:
+    description: Permissão para adicionar moeda
+    default: op
+  
+  otherbalances.admin.remove:
+    description: Permissão para remover moeda
+    default: op
+  
+  otherbalances.admin.set:
+    description: Permissão para definir saldo
+    default: op
+  
+  otherbalances.reload:
+    description: Permissão para recarregar o plugin
+    default: op
+  
+  otherbalances.debug:
+    description: Permissão para modo debug
+    default: op
+  
+  otherbalances.admin.currency:
+    description: Permissão para editar moedas
+    default: op
+  
+  otherbalances.admin.giveall:
+    description: Permissão para distribuir moeda em massa
+    default: op
+  
+  otherbalances.top:
+    description: Permissão para ver ranking
+    default: true
+  
+  otherbalances.admin.debug:
+    description: Permissão para ver informações de debug
+    default: op
